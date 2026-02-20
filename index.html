@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCP API 计费基建部署 SOP</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff;
+            --success-color: #3fb950;
+            --warning-color: #d29922;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1, h2, h3 { color: #ffffff; }
+        .meta-info {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            font-family: monospace;
+            color: var(--warning-color);
+            margin-bottom: 30px;
+        }
+        .step-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .step-header {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .step-number {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        .highlight {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        input[type="checkbox"] {
+            margin-top: 5px;
+            margin-right: 10px;
+            accent-color: var(--success-color);
+        }
+        .terminal {
+            background-color: #000000;
+            color: #00ff00;
+            font-family: monospace;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>GCP API 计费与合规基建部署 SOP</h1>
+        <p>跨国金融网关穿透与节点保活指南 (Offline 副本)</p>
+    </div>
+
+    <div class="meta-info">
+        > Target_User: 唐雨奇 (奇奇)<br>
+        > Current_Location: Australia (12-day Trip)<br>
+        > Primary_Terminal: 16-inch MacBook Pro<br>
+        > Objective: Procure Physical Debit Card & Bind Google Cloud Gemini API
+    </div>
+
+    <div class="step-card">
+        <div class="step-header">
+            <div class="step-number">1</div>
+            <h2>物理通信节点部署 (Amaysim 实体卡)</h2>
+        </div>
+        <p>目标：获取能长期稳定接收 3D Secure 短信验证码的澳洲物理号码，不买流量套餐。</p>
+        <label class="checkbox-label">
+            <input type="checkbox"> 走进最近的 Coles 或 Woolworths 超市。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 在结账柜台附近找到黄黑包装的 <strong>Amaysim $2 SIM 卡包</strong> 并结账。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 连上酒店 WiFi，在手机浏览器访问 <code>amaysim.com.au/activate</code>。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 拍摄并上传护照，填写现在的酒店地址完成实名认证 (KYC)。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> <strong>【关键拦截】</strong>在选套餐页面滑到最底，选择 <strong>$10 As You Go (PAYG)</strong>。用国内信用卡付款。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 将卡掰成 Nano 尺寸插进手机，等待信号栏出现 "Optus" 或 "Amaysim" 标志。
+        </label>
+    </div>
+
+    <div class="step-card">
+        <div class="step-header">
+            <div class="step-number">2</div>
+            <h2>金融网关突破 (Westpac 实体网点)</h2>
+        </div>
+        <p>目标：利用游客身份和人工裁量权，现场开通 Westpac Choice 账户并获取数字卡。</p>
+        <label class="checkbox-label">
+            <input type="checkbox"> 备齐物料：护照原件、手机里存好 600 签证的 PDF、刚激活的澳洲手机号、酒店地址。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 工作日 16:00 前，走进一家 Westpac 实体分行 (Branch)。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 告诉柜员："I just arrived in Australia and I need to open a Westpac Choice account for my daily expenses."
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 确认柜员为您应用了 <strong>"New to Australia"</strong> 政策，免除首年 $5/月的管理费。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 拿到 Customer ID，当场连银行 WiFi 下载 <strong>Westpac App</strong> 并登录。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 在 App 的 "Cards" 页面生成 <strong>Instant Digital Card (数字借记卡)</strong>，记录下 16 位卡号、有效期和动态 CVV。
+        </label>
+    </div>
+
+    <div class="step-card">
+        <div class="step-header">
+            <div class="step-number">3</div>
+            <h2>GCP 云端计费集成 (最终绑定)</h2>
+        </div>
+        <p>目标：穿透风控，激活 Gemini API 调用权限。</p>
+        <label class="checkbox-label">
+            <input type="checkbox"> 打开电脑，登录 Google Cloud Console -> 结算 (Billing)。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 创建新计费账户，国家选择 <strong>Australia</strong>，货币选择 <strong>AUD</strong>。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 填入 Westpac 数字借记卡信息，点击保存。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> 手机收到 Westpac 的 <strong>3DS 验证短信 (OTP)</strong>，输入网页验证框，完成预授权。
+        </label>
+        <label class="checkbox-label">
+            <input type="checkbox"> <strong>【防爆破配置】</strong>立即在 GCP 中设置 Budget Alerts (预算警报) 和 Quotas (API 配额)。
+        </label>
+    </div>
+
+    <div class="step-card" style="border-color: var(--success-color);">
+        <div class="step-header">
+            <div class="step-number" style="background-color: var(--success-color);">4</div>
+            <h2>后续长效运维 (回国后)</h2>
+        </div>
+        <p>你的通信节点将在接下来的 365 天内静默运行，无需额外月租。只需确保：</p>
+        <ul>
+            <li>回国后，将实体卡留在手机里。</li>
+            <li>国内漫游走的是中国移动/联通基站，<span class="highlight">接收短信完全免费</span>。</li>
+            <li>不要用它拨打电话或发短信，里面的 $10 余额可以支撑到明年过期前再充值。</li>
+        </ul>
+        <div class="terminal">
+            STATUS: INFRASTRUCTURE FULLY DEPLOYED. READY FOR GEMINI API CALLS.
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
